@@ -4,12 +4,14 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+
+	_ "github.com/lib/pq"
 )
 
 var db *sql.DB
 
 func initDB() {
-	connStr := "host=localhost post=5432 user=postgres password=postgres123 dbname=gobank sslmode=disable"
+	connStr := "host=localhost port=5432 user=postgres password=postgres123 dbname=gobank sslmode=disable"
 
 	var err error
 	db, err = sql.Open("postgres", connStr)
